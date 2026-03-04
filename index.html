@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous Submission</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="logo">Anonymous Submission</div>
+    <h1>Hierarchical 3D-Aware Planning and Control for Robot Manipulation</h1>
+    <p class="paper-id">Paper XXXXX</p>
+  </header>
+
+  <main class="content">
+
+    <!-- ========== METHOD OVERVIEW ========== -->
+    <section class="section">
+      <h2>Method Overview</h2>
+      <p>
+        Our method is a hierarchical framework that aligns high-level planning and low-level control
+        in a shared metric 3D space. A depth-augmented VLM generates metrically grounded 3D
+        end-effector trajectories, which are executed by a 3D low-level policy.
+      </p>
+      <div class="figure">
+        <!-- Replace with your method overview figure -->
+        <img src="images/method_overview.png" alt="Method overview" />
+        <p class="caption">
+          The 3D Trajectory Planner fuses RGB and depth to generate metrically grounded 3D trajectories,
+          which the Trajectory-conditioned 3D Low-Level Policy executes as closed-loop actions from the scene point cloud.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== 3D TRAJECTORY PREDICTION ========== -->
+    <section class="section">
+      <h2>3D Trajectory Prediction</h2>
+
+      <!-- Trajectory Prediction Benchmark -->
+      <h3>Benchmark Evaluation</h3>
+      <p>
+        Qualitative comparison of predicted 3D trajectories. Each prediction is shown from two viewpoints to
+        expose metric consistency. Ours (blue) produces spatially coherent trajectories, while
+        baselines exhibit noticeable depth drift.
+      </p>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/traj_prediction/traj_bench/sample_01.mp4"><video src="videos/traj_prediction/traj_bench/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/traj_bench/sample_02.mp4"><video src="videos/traj_prediction/traj_bench/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/traj_bench/sample_03.mp4"><video src="videos/traj_prediction/traj_bench/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/traj_bench/sample_04.mp4"><video src="videos/traj_prediction/traj_bench/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/traj_bench/sample_05.mp4"><video src="videos/traj_prediction/traj_bench/sample_05.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/traj_bench/sample_06.mp4"><video src="videos/traj_prediction/traj_bench/sample_06.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <!-- Real-World Zero-Shot -->
+      <h3>Real-World Zero-Shot</h3>
+      <p>
+        All models evaluated zero-shot on real-world scenes unseen during training.
+        Baseline trajectories scatter with little spatial structure, while our method traces plausible paths.
+      </p>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/traj_prediction/real_zeroshot/sample_01.mp4"><video src="videos/traj_prediction/real_zeroshot/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/real_zeroshot/sample_02.mp4"><video src="videos/traj_prediction/real_zeroshot/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/real_zeroshot/sample_03.mp4"><video src="videos/traj_prediction/real_zeroshot/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/real_zeroshot/sample_04.mp4"><video src="videos/traj_prediction/real_zeroshot/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/real_zeroshot/sample_05.mp4"><video src="videos/traj_prediction/real_zeroshot/sample_05.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/traj_prediction/real_zeroshot/sample_06.mp4"><video src="videos/traj_prediction/real_zeroshot/sample_06.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- ========== SIMULATION BENCHMARK ========== -->
+    <section class="section">
+      <h2>Simulation: Simulation Benchmark</h2>
+      <p>
+        Evaluation under systematic distribution shifts from the simulation benchmark.
+        3D guidance shows the largest gains under appearance-altering perturbations (lighting, object texture, background).
+      </p>
+
+      <!-- No Perturbation -->
+      <h3>No Perturbation (In-Distribution)</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/sim_benchmark/none/sample_01.mp4"><video src="videos/sim_benchmark/none/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/none/sample_02.mp4"><video src="videos/sim_benchmark/none/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/none/sample_03.mp4"><video src="videos/sim_benchmark/none/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/none/sample_04.mp4"><video src="videos/sim_benchmark/none/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/none/sample_05.mp4"><video src="videos/sim_benchmark/none/sample_05.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <!-- Lighting -->
+      <h3>Lighting Perturbation</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/sim_benchmark/lighting/sample_01.mp4"><video src="videos/sim_benchmark/lighting/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/lighting/sample_02.mp4"><video src="videos/sim_benchmark/lighting/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/lighting/sample_03.mp4"><video src="videos/sim_benchmark/lighting/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/lighting/sample_04.mp4"><video src="videos/sim_benchmark/lighting/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/lighting/sample_05.mp4"><video src="videos/sim_benchmark/lighting/sample_05.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <!-- Manipulated Object -->
+      <h3>Manipulated Object Perturbation</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/sim_benchmark/manip_obj/sample_01.mp4"><video src="videos/sim_benchmark/manip_obj/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/manip_obj/sample_02.mp4"><video src="videos/sim_benchmark/manip_obj/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/manip_obj/sample_03.mp4"><video src="videos/sim_benchmark/manip_obj/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/manip_obj/sample_04.mp4"><video src="videos/sim_benchmark/manip_obj/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/manip_obj/sample_05.mp4"><video src="videos/sim_benchmark/manip_obj/sample_05.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <!-- Background Texture -->
+      <h3>Background Texture Perturbation</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/sim_benchmark/bg_texture/sample_01.mp4"><video src="videos/sim_benchmark/bg_texture/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/bg_texture/sample_02.mp4"><video src="videos/sim_benchmark/bg_texture/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/bg_texture/sample_03.mp4"><video src="videos/sim_benchmark/bg_texture/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/bg_texture/sample_04.mp4"><video src="videos/sim_benchmark/bg_texture/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/bg_texture/sample_05.mp4"><video src="videos/sim_benchmark/bg_texture/sample_05.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <!-- Distractors -->
+      <h3>Distractors</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/sim_benchmark/distractors/sample_01.mp4"><video src="videos/sim_benchmark/distractors/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/distractors/sample_02.mp4"><video src="videos/sim_benchmark/distractors/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/distractors/sample_03.mp4"><video src="videos/sim_benchmark/distractors/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/distractors/sample_04.mp4"><video src="videos/sim_benchmark/distractors/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/distractors/sample_05.mp4"><video src="videos/sim_benchmark/distractors/sample_05.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <!-- Camera Pose -->
+      <h3>Camera Pose Perturbation</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/sim_benchmark/camera_pose/sample_01.mp4"><video src="videos/sim_benchmark/camera_pose/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/camera_pose/sample_02.mp4"><video src="videos/sim_benchmark/camera_pose/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/camera_pose/sample_03.mp4"><video src="videos/sim_benchmark/camera_pose/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/camera_pose/sample_04.mp4"><video src="videos/sim_benchmark/camera_pose/sample_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/sim_benchmark/camera_pose/sample_05.mp4"><video src="videos/sim_benchmark/camera_pose/sample_05.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- ========== REAL-WORLD: PICK AND PLACE ========== -->
+    <section class="section">
+      <h2>Real-World: Pick-and-Place</h2>
+
+      <h3>In-Distribution</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pick_place/in_dist/sample_01.mp4"><video src="videos/real_world/pick_place/in_dist/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/in_dist/sample_02.mp4"><video src="videos/real_world/pick_place/in_dist/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/in_dist/sample_03.mp4"><video src="videos/real_world/pick_place/in_dist/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/in_dist/sample_04.mp4"><video src="videos/real_world/pick_place/in_dist/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Language Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pick_place/language/sample_01.mp4"><video src="videos/real_world/pick_place/language/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/language/sample_02.mp4"><video src="videos/real_world/pick_place/language/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/language/sample_03.mp4"><video src="videos/real_world/pick_place/language/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/language/sample_04.mp4"><video src="videos/real_world/pick_place/language/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Spatial Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pick_place/spatial/sample_01.mp4"><video src="videos/real_world/pick_place/spatial/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/spatial/sample_02.mp4"><video src="videos/real_world/pick_place/spatial/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/spatial/sample_03.mp4"><video src="videos/real_world/pick_place/spatial/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/spatial/sample_04.mp4"><video src="videos/real_world/pick_place/spatial/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Visual Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pick_place/visual/sample_01.mp4"><video src="videos/real_world/pick_place/visual/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/visual/sample_02.mp4"><video src="videos/real_world/pick_place/visual/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/visual/sample_03.mp4"><video src="videos/real_world/pick_place/visual/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/visual/sample_04.mp4"><video src="videos/real_world/pick_place/visual/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Multiple (All Combined)</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pick_place/multiple/sample_01.mp4"><video src="videos/real_world/pick_place/multiple/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/multiple/sample_02.mp4"><video src="videos/real_world/pick_place/multiple/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/multiple/sample_03.mp4"><video src="videos/real_world/pick_place/multiple/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pick_place/multiple/sample_04.mp4"><video src="videos/real_world/pick_place/multiple/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- ========== REAL-WORLD: BUTTON PRESSING ========== -->
+    <section class="section">
+      <h2>Real-World: Button Pressing</h2>
+
+      <h3>In-Distribution</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/button_press/in_dist/sample_01.mp4"><video src="videos/real_world/button_press/in_dist/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/in_dist/sample_02.mp4"><video src="videos/real_world/button_press/in_dist/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/in_dist/sample_03.mp4"><video src="videos/real_world/button_press/in_dist/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/in_dist/sample_04.mp4"><video src="videos/real_world/button_press/in_dist/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Language Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/button_press/language/sample_01.mp4"><video src="videos/real_world/button_press/language/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/language/sample_02.mp4"><video src="videos/real_world/button_press/language/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/language/sample_03.mp4"><video src="videos/real_world/button_press/language/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/language/sample_04.mp4"><video src="videos/real_world/button_press/language/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Spatial Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/button_press/spatial/sample_01.mp4"><video src="videos/real_world/button_press/spatial/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/spatial/sample_02.mp4"><video src="videos/real_world/button_press/spatial/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/spatial/sample_03.mp4"><video src="videos/real_world/button_press/spatial/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/spatial/sample_04.mp4"><video src="videos/real_world/button_press/spatial/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Visual Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/button_press/visual/sample_01.mp4"><video src="videos/real_world/button_press/visual/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/visual/sample_02.mp4"><video src="videos/real_world/button_press/visual/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/visual/sample_03.mp4"><video src="videos/real_world/button_press/visual/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/visual/sample_04.mp4"><video src="videos/real_world/button_press/visual/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Multiple (All Combined)</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/button_press/multiple/sample_01.mp4"><video src="videos/real_world/button_press/multiple/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/multiple/sample_02.mp4"><video src="videos/real_world/button_press/multiple/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/multiple/sample_03.mp4"><video src="videos/real_world/button_press/multiple/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/button_press/multiple/sample_04.mp4"><video src="videos/real_world/button_press/multiple/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- ========== REAL-WORLD: POURING ========== -->
+    <section class="section">
+      <h2>Real-World: Pouring</h2>
+
+      <h3>In-Distribution</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pouring/in_dist/sample_01.mp4"><video src="videos/real_world/pouring/in_dist/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/in_dist/sample_02.mp4"><video src="videos/real_world/pouring/in_dist/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/in_dist/sample_03.mp4"><video src="videos/real_world/pouring/in_dist/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/in_dist/sample_04.mp4"><video src="videos/real_world/pouring/in_dist/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Language Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pouring/language/sample_01.mp4"><video src="videos/real_world/pouring/language/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/language/sample_02.mp4"><video src="videos/real_world/pouring/language/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/language/sample_03.mp4"><video src="videos/real_world/pouring/language/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/language/sample_04.mp4"><video src="videos/real_world/pouring/language/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Spatial Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pouring/spatial/sample_01.mp4"><video src="videos/real_world/pouring/spatial/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/spatial/sample_02.mp4"><video src="videos/real_world/pouring/spatial/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/spatial/sample_03.mp4"><video src="videos/real_world/pouring/spatial/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/spatial/sample_04.mp4"><video src="videos/real_world/pouring/spatial/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Visual Generalization</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pouring/visual/sample_01.mp4"><video src="videos/real_world/pouring/visual/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/visual/sample_02.mp4"><video src="videos/real_world/pouring/visual/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/visual/sample_03.mp4"><video src="videos/real_world/pouring/visual/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/visual/sample_04.mp4"><video src="videos/real_world/pouring/visual/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+
+      <h3>Multiple (All Combined)</h3>
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/real_world/pouring/multiple/sample_01.mp4"><video src="videos/real_world/pouring/multiple/sample_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/multiple/sample_02.mp4"><video src="videos/real_world/pouring/multiple/sample_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/multiple/sample_03.mp4"><video src="videos/real_world/pouring/multiple/sample_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/real_world/pouring/multiple/sample_04.mp4"><video src="videos/real_world/pouring/multiple/sample_04.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- ========== EXECUTION ROLLOUTS ========== -->
+    <section class="section">
+      <h2>Execution Rollouts</h2>
+      <p>
+        Visualizations showing how the low-level policy successfully adheres to the generated
+        3D trajectory guidance during real-world execution.
+      </p>
+
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/rollouts/rollout_01.mp4"><video src="videos/rollouts/rollout_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/rollouts/rollout_02.mp4"><video src="videos/rollouts/rollout_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/rollouts/rollout_03.mp4"><video src="videos/rollouts/rollout_03.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/rollouts/rollout_04.mp4"><video src="videos/rollouts/rollout_04.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/rollouts/rollout_05.mp4"><video src="videos/rollouts/rollout_05.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/rollouts/rollout_06.mp4"><video src="videos/rollouts/rollout_06.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- ========== 2D vs 3D COMPARISON ========== -->
+    <section class="section">
+      <h2>2D vs 3D Guidance Comparison</h2>
+      <p>
+        Side-by-side comparison showing the effect of guidance dimensionality.
+        2D guidance (baseline) produces flawed 3D trajectories that cling to scene surfaces,
+        while 3D guidance (ours) provides metrically grounded paths.
+      </p>
+
+      <div class="grid-2">
+        <div class="cell">
+          <video autoplay loop muted playsinline>
+            <source src="videos/comparison/2d_guidance.mp4" type="video/mp4" />
+          </video>
+          <p class="label">2D Guidance (Baseline)</p>
+        </div>
+        <div class="cell">
+          <video autoplay loop muted playsinline>
+            <source src="videos/comparison/3d_guidance.mp4" type="video/mp4" />
+          </video>
+          <p class="label">3D Guidance (Ours)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAILURE CASES ========== -->
+    <section class="section">
+      <h2>Failure Cases</h2>
+      <p>
+        Representative failure cases where compounding distribution shifts overwhelm the VLM's
+        visual encoder, causing trajectory prediction to degrade.
+      </p>
+
+      <div class="carousel-wrap">
+        <button class="nav-btn prev" onclick="scroll_c(this,-1)">&#8249;</button>
+        <div class="carousel">
+          <a href="videos/failures/fail_01.mp4"><video src="videos/failures/fail_01.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/failures/fail_02.mp4"><video src="videos/failures/fail_02.mp4" autoplay loop muted playsinline></video></a>
+          <a href="videos/failures/fail_03.mp4"><video src="videos/failures/fail_03.mp4" autoplay loop muted playsinline></video></a>
+        </div>
+        <button class="nav-btn next" onclick="scroll_c(this,1)">&#8250;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <a href="#top">&#8593; Return to top</a>
+  </footer>
+
+  <!-- ========== CAROUSEL SCRIPT ========== -->
+  <script>
+    function scroll_c(btn, dir) {
+      const wrap = btn.parentElement;
+      const carousel = wrap.querySelector('.carousel');
+      const item = carousel.querySelector('a');
+      if (!item) return;
+      const amount = (item.offsetWidth + 10) * 2;
+      carousel.scrollBy({ left: dir * amount, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
